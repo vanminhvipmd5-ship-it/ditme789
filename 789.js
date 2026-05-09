@@ -3,8 +3,8 @@ const axios = require('axios');
 const fs = require('fs');
 const path = require('path');
 
-const app = express();
-const PORT = 5000;
+const PORT = process.env.PORT || 5000;
+
 
 const API_URL = 'https://seven89tx-ls.onrender.com/taixiu/lichsu';
 const LEARNING_FILE = 'learning_data.json';
@@ -2910,16 +2910,26 @@ app.get('/reset', (req, res) => {
     timestamp: new Date().toISOString()
   });
 });
+const PORT = process.env.PORT || 5000;
 
+// ===== LOAD DATA =====
 loadLearningData();
 loadPredictionHistory();
 
+// ===== START SERVER =====
 app.listen(PORT, '0.0.0.0', () => {
-  console.log(`789 Prediction API running on port ${PORT}`);
-  console.log('Available endpoints:');
-  console.log('  GET /789 - Get prediction for next 789 round');
-  console.log('  GET /789/lichsu - Get prediction history');
-  console.log('  GET /stats - Get learning statistics');
-  console.log('  GET /reset - Reset all history and learning data');
-  startAutoSaveTask();
+
+    console.log(`789 Prediction API running on port ${PORT}`);
+
+    console.log('==============================');
+    console.log('Available endpoints:');
+    console.log('GET  /789');
+    console.log('GET  /789/lichsu');
+    console.log('GET  /stats');
+    console.log('GET  /reset');
+    console.log('==============================');
+
+    // AUTO SAVE
+    startAutoSaveTask();
+
 });

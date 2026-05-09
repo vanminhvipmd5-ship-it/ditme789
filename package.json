@@ -1,0 +1,35 @@
+{
+  "name": "789-ai-bot",
+  "version": "1.0.0",
+  "description": "Bot 789.js chạy chuẩn Render",
+  "main": "789.js",
+  "type": "module",
+  "scripts": {
+    "start": "node 789.js",
+    "dev": "node --watch 789.js"
+  },
+  "keywords": [
+    "bot",
+    "render",
+    "ai",
+    "789"
+  ],
+  "author": "vanminh2603",
+  "license": "MIT",
+  "dependencies": {
+    "@fastify/cors": "^10.0.1",
+    "axios": "^1.8.2",
+    "chalk": "^5.4.1",
+    "cheerio": "^1.0.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "figlet": "^1.8.0",
+    "gradient-string": "^3.0.0",
+    "node-fetch": "^3.3.2",
+    "socket.io": "^4.8.1"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
